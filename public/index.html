@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Denne uken – middager</title>
+<meta name="theme-color" content="#FBF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Middag">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0; --card:#FFFFFF; --ink:#2B2420; --muted:#857A70; --line:#ECE4D8;
+    --accent:#D9502B; --accent-soft:#FBE6DE; --radius:20px;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  main{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
+  header{display:flex;align-items:baseline;justify-content:space-between;margin:8px 2px 18px}
+  h1{font-family:var(--serif);font-weight:700;font-size:28px;margin:0;letter-spacing:-.01em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .weeksel select{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);
+    background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23857A70' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border:1px solid var(--line);border-radius:999px;padding:8px 32px 8px 14px;cursor:pointer;max-width:58vw}
+  .oldweek{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .oldweek button{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:0}
+
+  /* Hero: dagens middag */
+  .hero{position:relative;display:block;width:100%;border:0;padding:0;cursor:pointer;text-align:left;
+        border-radius:var(--radius);overflow:hidden;background:#ddd;aspect-ratio:4/3.4;
+        box-shadow:0 10px 30px -12px rgba(60,40,20,.35)}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .hero:hover img{transform:scale(1.03)}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,6,.82) 0%,rgba(20,12,6,.25) 45%,rgba(0,0,0,0) 70%)}
+  .hero .txt{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;
+         text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+  .hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.08;margin:0 0 8px}
+  .hero .meta{font-size:14px;opacity:.9}
+  .hero .tap{font-size:13px;opacity:.75;margin-top:10px}
+
+  .empty{background:var(--card);border-radius:var(--radius);padding:28px 22px;text-align:center;color:var(--muted);border:1px solid var(--line)}
+  .empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:22px;margin-bottom:6px}
+
+  h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:30px 4px 10px}
+
+  /* Ukeliste */
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:14px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);
+       border-radius:16px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+  .row:hover{transform:translateY(-1px);box-shadow:0 6px 16px -10px rgba(60,40,20,.4)}
+  .row img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:#eee}
+  .row .day{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .row .title{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.2;margin:3px 0 4px}
+  .row .small{font-size:13px;color:var(--muted)}
+  .row.today{border-color:var(--accent);background:var(--accent-soft)}
+  .row.past{opacity:.5}
+  .row .chev{margin-left:auto;color:#C9BDAF;font-size:22px;padding-right:4px}
+
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
+
+  /* Oppskrift-ark */
+  dialog{border:0;padding:0;width:100%;max-width:640px;max-height:92vh;border-radius:24px 24px 0 0;margin:auto auto 0;
+         background:var(--bg);color:var(--ink);overflow:auto}
+  @media (min-width:700px){dialog{border-radius:24px;margin:auto}}
+  dialog::backdrop{background:rgba(25,15,8,.55);backdrop-filter:blur(2px)}
+  dialog[open]{animation:up .25s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  .sheet-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#ddd}
+  .sheet{padding:20px 22px calc(26px + env(safe-area-inset-bottom))}
+  .sheet .day{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .sheet h2{font-family:var(--serif);font-size:28px;line-height:1.1;margin:6px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+  .sheet h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+  .ing{list-style:none;padding:0;margin:0 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .ing li{padding:11px 14px;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px;align-items:center}
+  .ing li:first-child{border-top:0}
+  .ing li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  .note{font-size:12px;color:var(--muted);margin:6px 2px 20px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;
+       padding:15px;border-radius:14px;font-size:16px}
+  .close{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:2;width:40px;height:40px;border-radius:50%;
+         border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:40px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Middag</h1>
+    <label class="weeksel" id="weekWrap" hidden><span class="sr">Velg uke</span><select id="weekSel" aria-label="Velg uke"></select></label>
+  </header>
+  <div id="oldNote"></div>
+  <div id="hero"></div>
+  <h3 id="listHead" hidden>Hele uken</h3>
+  <div class="list" id="list"></div>
+  <footer id="foot"></footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <button class="close" aria-label="Lukk" onclick="dlg.close()">×</button>
+  <img class="sheet-img" id="dlgImg" alt="">
+  <div class="sheet">
+    <div class="day" id="dlgDay"></div>
+    <h2 id="dlgTitle"></h2>
+    <div class="chips" id="dlgChips"></div>
+    <div id="dlgIngWrap">
+      <h4>Handlet inn til denne</h4>
+      <ul class="ing" id="dlgIng"></ul>
+      <p class="note">Basisvarer som salt, olje og krydder står ikke på lista.</p>
+    </div>
+    <a class="cta" id="dlgLink" target="_blank" rel="noopener">Se hele oppskriften hos Oda →</a>
+  </div>
+</dialog>
+
+<script>
+const TZ = "Europe/Oslo";
+const iso = d => d.toLocaleDateString("sv-SE", { timeZone: TZ });           // YYYY-MM-DD
+let todayIso = iso(new Date());
+const plussDager = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+const dayName = s => {
+  const n = new Date(s + "T12:00:00").toLocaleDateString("nb-NO", { weekday: "long", timeZone: TZ });
+  return n.charAt(0).toUpperCase() + n.slice(1);
+};
+const kort = s => new Date(s + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short", timeZone: TZ });
+const label = s => {
+  if (!s) return "";
+  if (s === todayIso) return "I dag";
+  if (s === plussDager(todayIso, 1)) return "I morgen";
+  // Mer enn seks dager fram: ta med dato, så «mandag» ikke forveksles med denne ukens mandag.
+  return s > plussDager(todayIso, 6) || s < todayIso ? dayName(s) + " " + kort(s) : dayName(s);
+};
+const periode = (a, b) => {
+  const [, ma, da] = a.split("-").map(Number), [, mb, db] = b.split("-").map(Number);
+  const mnd = s => new Date(s + "T12:00:00").toLocaleDateString("nb-NO", { month: "short", timeZone: TZ }).replace(".", "");
+  return ma === mb ? `${da}.–${db}. ${mnd(b)}` : `${da}. ${mnd(a)}–${db}. ${mnd(b)}`;
+};
+const ukenr = id => Number((id || "").split("-W")[1] || 0);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const metaLine = m => [m.tid_min ? m.tid_min + " min" : null, m.vanskelighet].filter(Boolean).join(" · ");
+const FALLBACK = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'><rect width='4' height='3' fill='#E9DFD2'/></svg>");
+const getJson = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+let vist = [];            // rettene som kan åpnes (index brukes av vis())
+let uker = [], standard = null;
+
+function vis(i) {
+  const m = vist[i];
+  dlgImg.onerror = () => { dlgImg.onerror = null; dlgImg.src = FALLBACK; };
+  dlgImg.src = m.bilde || FALLBACK; dlgImg.alt = m.tittel;
+  dlgDay.textContent = label(m.dato);
+  dlgTitle.textContent = m.tittel;
+  dlgChips.innerHTML = [
+    m.tid_min && `⏱ ${m.tid_min} min`, m.vanskelighet && `👩‍🍳 ${m.vanskelighet}`, m.kilde && `📖 ${m.kilde}`
+  ].filter(Boolean).map(c => `<span class="chip">${esc(c)}</span>`).join("");
+  const ing = m.ingredienser || [];
+  dlgIngWrap.hidden = !ing.length;
+  dlgIng.innerHTML = ing.map(x => `<li>${esc(x)}</li>`).join("");
+  dlgLink.href = m.oppskrift_url || "#";
+  dlgLink.hidden = !m.oppskrift_url;
+  dlg.showModal();
+  dlg.scrollTop = 0;
+}
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+const ukeTittel = u =>
+  u.fra <= todayIso && todayIso <= u.til ? "Denne uken" :
+  u.fra > todayIso ? (u.fra <= plussDager(todayIso, 9) ? "Neste uke" : "Uke " + ukenr(u.uke)) :
+  "Uke " + ukenr(u.uke);
+
+// data: menyen som vises. kveldsMeny: menyen som dekker i dag (kan være forrige uke når neste uke alt er publisert).
+function render(data, kveldsMeny) {
+  const meny = (data.middager || []).slice().sort((a, b) => (a.dato || "").localeCompare(b.dato || ""));
+  const aktiv = (data.til || meny.at(-1)?.dato || "") >= todayIso;
+  vist = meny.slice();
+
+  oldNote.innerHTML = aktiv ? "" :
+    `<div class="oldweek"><span>Du ser på en tidligere uke.</span><button onclick="velgUke(standard)">Til gjeldende uke</button></div>`;
+
+  // «I kveld» fra uken som dekker i dag, ellers neste rett i uken som vises.
+  let heroIdx = -1, iKveld = false;
+  if (aktiv) {
+    const kilde = (kveldsMeny?.middager || meny);
+    const kveld = kilde.find(m => m.dato === todayIso);
+    if (kveld) { heroIdx = vist.indexOf(kveld); if (heroIdx < 0) heroIdx = vist.push(kveld) - 1; iKveld = true; }
+    else heroIdx = meny.findIndex(m => m.dato && m.dato > todayIso);
+  }
+
+  if (heroIdx >= 0) {
+    const m = vist[heroIdx];
+    hero.innerHTML = `
+      <button class="hero" onclick="vis(${heroIdx})">
+        <img src="${esc(m.bilde || FALLBACK)}" alt="${esc(m.tittel)}" onerror="this.onerror=null;this.src=FALLBACK">
+        <div class="shade"></div>
+        <div class="txt">
+          <span class="badge">${iKveld ? "I kveld" : "Neste: " + esc(label(m.dato).toLowerCase())}</span>
+          <h2>${esc(m.tittel)}</h2>
+          <div class="meta">${esc(metaLine(m))}</div>
+          <div class="tap">Trykk for oppskrift</div>
+        </div>
+      </button>`;
+  } else if (aktiv && meny.length) {
+    hero.innerHTML = `<div class="empty"><b>Ingen middag planlagt i dag</b>Neste ukes meny kommer fredag ettermiddag.</div>`;
+  } else {
+    hero.innerHTML = "";
+  }
+
+  const u = uker.find(x => x.uke === data.uke);
+  listHead.textContent = u && ukeTittel(u) !== "Uke " + ukenr(u.uke) ? ukeTittel(u) + " (uke " + ukenr(u.uke) + ")" : "Middager i uke " + ukenr(data.uke);
+  listHead.hidden = !meny.length;
+  list.innerHTML = meny.map((m, i) => {
+    const cls = !aktiv ? "" : m.dato === todayIso ? "today" : (m.dato && m.dato < todayIso ? "past" : "");
+    const dag = aktiv ? label(m.dato) : (m.dato ? dayName(m.dato) + " " + kort(m.dato) : "");
+    return `
+      <button class="row ${cls}" onclick="vis(${i})">
+        <img src="${esc(m.bilde || FALLBACK)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK">
+        <div>
+          <div class="day">${esc(dag)}</div>
+          <div class="title">${esc(m.tittel)}</div>
+          <div class="small">${esc(metaLine(m))}</div>
+        </div>
+        <span class="chev">›</span>
+      </button>`;
+  }).join("");
+
+  foot.textContent = data.oppdatert ? "Oppdatert " + new Date(data.oppdatert).toLocaleString("nb-NO",
+    { timeZone: TZ, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+}
+
+function velgUke(id) {
+  const u = uker.find(x => x.uke === id); if (!u) return;
+  weekSel.value = id;
+  history.replaceState(null, "", id === standard ? location.pathname : "#" + id);
+  const dekker = uker.find(x => x.fra <= todayIso && todayIso <= x.til);
+  Promise.all([
+    getJson("api/uke/" + encodeURIComponent(id)),
+    dekker && dekker.uke !== id ? getJson("api/uke/" + encodeURIComponent(dekker.uke)).catch(() => null) : null,
+  ])
+    .then(([d, kveld]) => { render(d, kveld); scrollTo(0, 0); })
+    .catch(() => { hero.innerHTML = `<div class="empty"><b>Fant ikke menyen for uke ${ukenr(id)}</b>Prøv igjen litt senere.</div>`; list.innerHTML = ""; listHead.hidden = true; });
+}
+
+function last() {
+  todayIso = iso(new Date());
+  getJson("api/uker").then(ix => {
+    uker = (ix.menyer || []).slice().sort((a, b) => b.fra.localeCompare(a.fra));   // nyeste først
+    standard = uker.length ? uker[0].uke : null;                                    // nyeste publiserte uke
+    weekSel.innerHTML = uker.map(u => {
+      const t = ukeTittel(u);
+      const tekst = t.startsWith("Uke ") ? t + " · " + periode(u.fra, u.til) : t + " · uke " + ukenr(u.uke);
+      return `<option value="${esc(u.uke)}">${esc(tekst)}</option>`;
+    }).join("");
+    weekWrap.hidden = !uker.length;
+    if (!uker.length) { hero.innerHTML = `<div class="empty"><b>Ingen meny ennå</b>Menyen kommer fredag ettermiddag.</div>`; return; }
+    const ønsket = decodeURIComponent(location.hash.slice(1));
+    velgUke(uker.some(u => u.uke === ønsket) ? ønsket : standard);
+  }).catch(() => { hero.innerHTML = `<div class="empty"><b>Fant ikke menyen</b>Prøv igjen litt senere.</div>`; });
+}
+
+weekSel.addEventListener("change", e => velgUke(e.target.value));
+// Hent på nytt når siden åpnes igjen (f.eks. fra hjemskjermen), så den alltid viser gjeldende uke.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") { history.replaceState(null, "", location.pathname); last(); }
+});
+last();
+</script>
+</body>
+</html>

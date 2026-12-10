@@ -1,0 +1,24 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "denne-uken",
+	"main": "src/worker.js",
+	"compatibility_date": "2026-06-01",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	},
+	// Fredag 14:00 UTC = 15:00 norsk vintertid / 16:00 sommertid: neste ukes meny blir synlig.
+	"triggers": {
+		"crons": [
+			"0 14 * * FRI"
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "MENY",
+			"id": "0a54dfd718314bf7873b9e16e0f49f69",
+			"remote": true
+		}
+	]
+	// Hemmelighet (ikke i denne fila): npx wrangler secret put MENY_TOKEN
+}

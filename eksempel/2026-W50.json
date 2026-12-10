@@ -1,0 +1,97 @@
+{
+  "oppdatert": "2026-12-10T13:50:00+01:00",
+  "middager": [
+    {
+      "dato": "2026-12-10",
+      "tittel": "Rask kylling stroganoff",
+      "bilde": "https://images.oda.com/oppskrifter/086ef25a-f19b-42a6-9202-07b0a4743bca.jpg?fit=bounds&format=auto&optimize=medium&width=1000&s=0x2f23d8d597d0c942a07d33330bd7a178729388f9",
+      "oppskrift_url": "https://oda.com/no/recipes/3004-oda-rask-kylling-stroganoff/",
+      "oda_id": 3004,
+      "tid_min": 15,
+      "vanskelighet": "Lett",
+      "kilde": "Oda",
+      "ingredienser": [
+        "Kyllingfilet, strimlet (450 g)",
+        "Gnocchi (500 g)",
+        "Spisspaprika, rød",
+        "Gul løk",
+        "Rømme (250 g)",
+        "Kremfløte (3 dl)",
+        "Fersk bladpersille"
+      ]
+    },
+    {
+      "dato": "2026-12-11",
+      "tittel": "Taco med søtpotet",
+      "bilde": "https://images.oda.com/oppskrifter/3be4c887-60c2-48c3-ae49-79d65665af51.jpg?fit=bounds&format=auto&optimize=medium&width=1000&s=0xe6a193e5c52518ead542790313124e62a117c596",
+      "oppskrift_url": "https://oda.com/no/recipes/2378-oda-taco-med-sotpotet/",
+      "oda_id": 2378,
+      "tid_min": 30,
+      "vanskelighet": "Lett",
+      "kilde": "Oda",
+      "ingredienser": [
+        "Tortillas, large (8 stk)",
+        "Stor søtpotet",
+        "Tortilla cheese (2 pk)",
+        "Tomater (1 kg)",
+        "Agurk",
+        "Maiskorn",
+        "Grønn chili",
+        "Lime",
+        "Fersk koriander"
+      ]
+    },
+    {
+      "dato": "2026-12-12",
+      "tittel": "Kremet pasta med laks og basilikum",
+      "bilde": "https://images.oda.com/recipes/9d7f388d-44da-4b05-acec-7df5d2044e71.jpg?fit=bounds&format=auto&optimize=medium&width=1000&s=0xe97f37cfb49d6891860d83bbfab871dee3d403b4",
+      "oppskrift_url": "https://oda.com/no/recipes/3330-oda-kremet-pasta-med-laks-og-basilikum/",
+      "oda_id": 3330,
+      "tid_min": 20,
+      "vanskelighet": "Lett",
+      "kilde": "Oda",
+      "ingredienser": [
+        "Laksefilet (4 stk)",
+        "Spelt-spaghetti (500 g)",
+        "Crème fraîche (300 g)",
+        "Parmigiano Reggiano, revet",
+        "Fersk basilikum"
+      ]
+    },
+    {
+      "dato": "2026-12-13",
+      "tittel": "Enkel curry med blomkål",
+      "bilde": "https://images.oda.com/recipes/82f3b1e5-b741-4855-a49a-5e15c7702be7.jpg?fit=bounds&format=auto&optimize=medium&width=1000&s=0x8b6babf4c4914192f2f3c79a3b303fb94d1531dd",
+      "oppskrift_url": "https://oda.com/no/recipes/4723-silje-feiring-enkel-curry-med-blomkal/",
+      "oda_id": 4723,
+      "tid_min": 40,
+      "vanskelighet": "Lett",
+      "kilde": "Silje Feiring",
+      "ingredienser": [
+        "Blomkål",
+        "Kikerter (2 bokser)",
+        "Tikka masala-saus",
+        "Kremfløte (3 dl)",
+        "Basmatiris",
+        "Cashewnøtter"
+      ]
+    },
+    {
+      "dato": "2026-12-14",
+      "tittel": "Sliders med fiskekaker og grønnsaksslaw",
+      "bilde": "https://images.oda.com/oppskrifter/a5a76631-deab-4f55-bdc1-8fac73c38129.jpg?fit=bounds&format=auto&optimize=medium&width=1000&s=0x4304ff261491ac0da3462a0d376bc8d29ee59755",
+      "oppskrift_url": "https://oda.com/no/recipes/2807-oda-sliders-med-fiskekaker-og-gronnsaksslaw/",
+      "oda_id": 2807,
+      "tid_min": 20,
+      "vanskelighet": "Lett",
+      "kilde": "Oda",
+      "ingredienser": [
+        "Hjemmelagde fiskekaker (7 stk)",
+        "Hamburgerbrød (6 stk)",
+        "Grønnkålmiks",
+        "Rødløk",
+        "Lettrømme"
+      ]
+    }
+  ]
+}
