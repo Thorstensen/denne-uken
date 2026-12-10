@@ -3,122 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Denne uken – middager</title>
-<meta name="theme-color" content="#FBF7F0">
+<title>Middag – denne uken</title>
+<meta name="theme-color" content="#231a2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Middag">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="icon" id="favicon">
+<link rel="apple-touch-icon" id="touchicon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FBF7F0; --card:#FFFFFF; --ink:#2B2420; --muted:#857A70; --line:#ECE4D8;
-    --accent:#D9502B; --accent-soft:#FBE6DE; --radius:20px;
-    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+    --paper:#fff; --paper-2:#f4f0e6; --ink:#1a1620; --ink-soft:#5e5864; --night:#231a2c; --snow:#efeaf3;
+    --tomato:#d9502b; --tomato-pale:#fbe0d6; --basil:#2f7d4f; --basil-pale:#d6eedd; --butter:#f2b53a; --butter-pale:#fcefc9;
+    --plum:#6b4c9a; --plum-pale:#e6ddf3; --hl:#ffd166;
+    --px:3px; --shadow:5px 5px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+    --sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  main{max-width:640px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
-  header{display:flex;align-items:baseline;justify-content:space-between;margin:8px 2px 18px}
-  h1{font-family:var(--serif);font-weight:700;font-size:28px;margin:0;letter-spacing:-.01em}
+  html,body{margin:0;background:var(--paper-2);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit}
+  .mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .weeksel select{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);
-    background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23857A70' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
-    border:1px solid var(--line);border-radius:999px;padding:8px 32px 8px 14px;cursor:pointer;max-width:58vw}
-  .oldweek{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;
-    display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .oldweek button{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:0}
 
-  /* Hero: dagens middag */
-  .hero{position:relative;display:block;width:100%;border:0;padding:0;cursor:pointer;text-align:left;
-        border-radius:var(--radius);overflow:hidden;background:#ddd;aspect-ratio:4/3.4;
-        box-shadow:0 10px 30px -12px rgba(60,40,20,.35)}
-  .hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-  .hero:hover img{transform:scale(1.03)}
-  .hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,6,.82) 0%,rgba(20,12,6,.25) 45%,rgba(0,0,0,0) 70%)}
-  .hero .txt{position:absolute;left:0;right:0;bottom:0;padding:22px;color:#fff}
-  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;
-         text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
-  .hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.08;margin:0 0 8px}
-  .hero .meta{font-size:14px;opacity:.9}
-  .hero .tap{font-size:13px;opacity:.75;margin-top:10px}
+  /* Toppstripe */
+  .top{background:var(--paper);border-bottom:var(--px) solid var(--ink);display:flex;align-items:center;justify-content:space-between;
+       gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:5}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em}
+  .brand img{width:28px;height:28px;image-rendering:pixelated}
+  .weeksel select{appearance:none;-webkit-appearance:none;font-family:var(--mono);font-size:12px;font-weight:500;text-transform:uppercase;
+    letter-spacing:.05em;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:var(--shadow-sm);border-radius:0;
+    padding:8px 30px 8px 12px;cursor:pointer;max-width:62vw;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v2H8v2H6v2H4V4H2V2H0z' fill='%231a1620'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center}
+  .weeksel select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
 
-  .empty{background:var(--card);border-radius:var(--radius);padding:28px 22px;text-align:center;color:var(--muted);border:1px solid var(--line)}
-  .empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:22px;margin-bottom:6px}
-
-  h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:30px 4px 10px}
+  /* Kveldens middag */
+  .hero{background:var(--night) radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px) 0 0/16px 16px;color:var(--snow);
+        overflow:hidden;position:relative}
+  .hero-in{max-width:680px;margin:0 auto;padding:30px 18px 26px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);
+        box-shadow:var(--shadow-sm);padding:5px 12px;font-size:12px}
+  .pill i{width:9px;height:9px;background:var(--tomato);display:block}
+  .hero h1{font-size:clamp(32px,9vw,52px);line-height:1.04;letter-spacing:-.025em;font-weight:700;margin:20px 0 10px;text-wrap:balance}
+  .hero h1 .hl{color:var(--hl)}
+  .hero .meta{font-size:12px;color:#c9bfd4;margin:0 0 22px}
+  .hero .meta b{color:var(--snow);font-weight:500}
+  .photo{display:block;width:100%;padding:0;border:var(--px) solid var(--ink);background:#3a2f47;box-shadow:6px 6px 0 #000;
+         cursor:pointer;aspect-ratio:16/10;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .photo:hover img{transform:scale(1.03)}
+  .btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--basil);color:#fff;border:var(--px) solid var(--ink);
+       box-shadow:6px 6px 0 #000;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;
+       transition:transform .08s ease,box-shadow .08s ease}
+  .btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #000}
+  .btn.light{background:var(--paper);color:var(--ink)}
+  .hero p.sub{color:#c9bfd4;font-size:16px;line-height:1.5;margin:0 auto;max-width:28em}
+  #kjokken{display:block;image-rendering:pixelated;margin-top:6px}
 
   /* Ukeliste */
-  .list{display:flex;flex-direction:column;gap:10px}
-  .row{display:flex;gap:14px;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);
-       border-radius:16px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
-  .row:hover{transform:translateY(-1px);box-shadow:0 6px 16px -10px rgba(60,40,20,.4)}
-  .row img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:#eee}
-  .row .day{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
-  .row .title{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.2;margin:3px 0 4px}
-  .row .small{font-size:13px;color:var(--muted)}
-  .row.today{border-color:var(--accent);background:var(--accent-soft)}
-  .row.past{opacity:.5}
-  .row .chev{margin-left:auto;color:#C9BDAF;font-size:22px;padding-right:4px}
+  .week{max-width:680px;margin:0 auto;padding:26px 18px 40px}
+  .label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);margin:0 0 8px}
+  .label i{width:8px;height:8px;background:var(--basil);display:block}
+  .week h2{font-size:28px;letter-spacing:-.02em;margin:0 0 20px}
+  .list{display:flex;flex-direction:column;gap:16px}
+  .card{display:flex;align-items:stretch;width:100%;text-align:left;padding:0;cursor:pointer;background:var(--paper);
+        border:var(--px) solid var(--ink);box-shadow:5px 5px 0 var(--sh,var(--ink));transition:transform .08s ease,box-shadow .08s ease}
+  .card:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--sh,var(--ink))}
+  .card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--sh,var(--ink))}
+  .card img{width:96px;min-height:96px;object-fit:cover;flex:none;border-right:var(--px) solid var(--ink);background:#e9dfd2}
+  .card .txt{padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1}
+  .card .day{font-size:11px;color:var(--ink-soft)}
+  .card .title{font-size:17px;font-weight:600;line-height:1.25;margin:4px 0 6px}
+  .card .small{font-size:11px;color:var(--ink-soft)}
+  .card .arrow{align-self:center;padding-right:14px;font-family:var(--mono);font-weight:700}
+  .card.today{background:var(--butter-pale)}
+  .card.today .day{color:var(--tomato);font-weight:700}
+  .card.past{opacity:.55}
+  .s0{--sh:var(--tomato)} .s1{--sh:var(--basil)} .s2{--sh:var(--butter)} .s3{--sh:var(--plum)}
+  footer{margin-top:30px;font-size:11px;color:var(--ink-soft);text-align:center}
 
-  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
-
-  /* Oppskrift-ark */
-  dialog{border:0;padding:0;width:100%;max-width:640px;max-height:92vh;border-radius:24px 24px 0 0;margin:auto auto 0;
-         background:var(--bg);color:var(--ink);overflow:auto}
-  @media (min-width:700px){dialog{border-radius:24px;margin:auto}}
-  dialog::backdrop{background:rgba(25,15,8,.55);backdrop-filter:blur(2px)}
-  dialog[open]{animation:up .25s ease}
-  @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-  .sheet-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#ddd}
-  .sheet{padding:20px 22px calc(26px + env(safe-area-inset-bottom))}
-  .sheet .day{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
-  .sheet h2{font-family:var(--serif);font-size:28px;line-height:1.1;margin:6px 0 12px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
-  .sheet h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
-  .ing{list-style:none;padding:0;margin:0 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-  .ing li{padding:11px 14px;border-top:1px solid var(--line);font-size:15px;display:flex;gap:10px;align-items:center}
+  /* Oppskriftsark */
+  dialog{border:var(--px) solid var(--ink);padding:0;width:calc(100% - 24px);max-width:600px;max-height:90vh;border-radius:0;
+         background:var(--paper-2);color:var(--ink);overflow:auto;box-shadow:8px 8px 0 #000}
+  dialog::backdrop{background:rgba(35,26,44,.75)}
+  dialog[open]{animation:pop .18s steps(3)}
+  @keyframes pop{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+  .sheet-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#e9dfd2;border-bottom:var(--px) solid var(--ink)}
+  .sheet{padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+  .sheet .day{font-size:12px;color:var(--tomato);font-weight:700}
+  .sheet h2{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chip{background:var(--paper);border:2px solid var(--ink);padding:4px 9px;font-size:11px}
+  .sheet h4{font-size:12px;color:var(--ink-soft);margin:0 0 8px;font-weight:500}
+  .ing{list-style:none;padding:0;margin:0 0 6px;background:var(--paper);border:2px solid var(--ink)}
+  .ing li{padding:10px 12px;border-top:2px dashed #d9d2c4;font-size:15px;display:flex;gap:10px;align-items:center}
   .ing li:first-child{border-top:0}
-  .ing li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
-  .note{font-size:12px;color:var(--muted);margin:6px 2px 20px}
-  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;
-       padding:15px;border-radius:14px;font-size:16px}
-  .close{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:2;width:40px;height:40px;border-radius:50%;
-         border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:40px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .ing li::before{content:"";width:6px;height:6px;background:var(--tomato);flex:none;box-shadow:2px 2px 0 var(--ink)}
+  .note{font-size:12px;color:var(--ink-soft);margin:8px 2px 22px}
+  .sheet .btn{margin-top:0;width:100%;justify-content:center}
+  .close{position:sticky;top:10px;float:right;margin:10px 10px -50px 0;z-index:2;width:40px;height:40px;border:2px solid var(--ink);
+         background:var(--paper);box-shadow:var(--shadow-sm);font-family:var(--mono);font-weight:700;font-size:16px;cursor:pointer}
+
+  @media (min-width:720px){ .hero-in{padding-top:44px} .photo{max-width:560px;margin:0 auto;aspect-ratio:16/9} .week h2{font-size:32px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Middag</h1>
-    <label class="weeksel" id="weekWrap" hidden><span class="sr">Velg uke</span><select id="weekSel" aria-label="Velg uke"></select></label>
-  </header>
-  <div id="oldNote"></div>
-  <div id="hero"></div>
-  <h3 id="listHead" hidden>Hele uken</h3>
+<header class="top">
+  <div class="brand"><img id="logo" alt="">middag</div>
+  <label class="weeksel" id="weekWrap" hidden><span class="sr">Velg uke</span><select id="weekSel" aria-label="Velg uke"></select></label>
+</header>
+
+<section class="hero">
+  <div class="hero-in" id="hero"></div>
+  <canvas id="kjokken" aria-hidden="true"></canvas>
+</section>
+
+<main class="week">
+  <p class="label mono" id="listLabel" hidden><i></i><span id="listLabelTxt">Hele uken</span></p>
+  <h2 id="listHead" hidden></h2>
   <div class="list" id="list"></div>
-  <footer id="foot"></footer>
+  <footer class="mono" id="foot"></footer>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
-  <button class="close" aria-label="Lukk" onclick="dlg.close()">×</button>
+  <button class="close" aria-label="Lukk" onclick="dlg.close()">X</button>
   <img class="sheet-img" id="dlgImg" alt="">
   <div class="sheet">
-    <div class="day" id="dlgDay"></div>
+    <div class="day mono" id="dlgDay"></div>
     <h2 id="dlgTitle"></h2>
     <div class="chips" id="dlgChips"></div>
     <div id="dlgIngWrap">
-      <h4>Handlet inn til denne</h4>
+      <h4 class="mono">Handlet inn til denne</h4>
       <ul class="ing" id="dlgIng"></ul>
       <p class="note">Basisvarer som salt, olje og krydder står ikke på lista.</p>
     </div>
-    <a class="cta" id="dlgLink" target="_blank" rel="noopener">Se hele oppskriften hos Oda →</a>
+    <a class="btn" id="dlgLink" target="_blank" rel="noopener">SE HELE OPPSKRIFTEN HOS ODA ▸</a>
   </div>
 </dialog>
 
 <script>
+// Pikselikon (kokkelue) til logo, fane og hjemskjerm
+(() => {
+  const map = ["..kkk.kkk..", ".kwwwkwwwk.", "kwwwwwwwwwk", "kwwwwwwwwwk", ".kwwwwwwwk.", "..kwwwwwk..", "..kWWWWWk..", "..kkkkkkk.."];
+  const pal = { k: "#1a1620", w: "#f7f4ee", W: "#d9502b" };
+  const r = map.map((row, y) => [...row].map((c, x) => pal[c] ? `<rect x="${x + 1}" y="${y + 2}" width="1" height="1" fill="${pal[c]}"/>` : "").join("")).join("");
+  const svg = bg => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 12" shape-rendering="crispEdges">${bg ? `<rect width="13" height="12" fill="${bg}"/>` : ""}${r}</svg>`);
+  logo.src = favicon.href = svg("");
+  touchicon.href = svg("#f2b53a");
+})();
+
 const TZ = "Europe/Oslo";
 const iso = d => d.toLocaleDateString("sv-SE", { timeZone: TZ });           // YYYY-MM-DD
 let todayIso = iso(new Date());
@@ -127,12 +164,11 @@ const dayName = s => {
   const n = new Date(s + "T12:00:00").toLocaleDateString("nb-NO", { weekday: "long", timeZone: TZ });
   return n.charAt(0).toUpperCase() + n.slice(1);
 };
-const kort = s => new Date(s + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short", timeZone: TZ });
+const kort = s => new Date(s + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short", timeZone: TZ }).replace(".", "");
 const label = s => {
   if (!s) return "";
   if (s === todayIso) return "I dag";
   if (s === plussDager(todayIso, 1)) return "I morgen";
-  // Mer enn seks dager fram: ta med dato, så «mandag» ikke forveksles med denne ukens mandag.
   return s > plussDager(todayIso, 6) || s < todayIso ? dayName(s) + " " + kort(s) : dayName(s);
 };
 const periode = (a, b) => {
@@ -142,11 +178,13 @@ const periode = (a, b) => {
 };
 const ukenr = id => Number((id || "").split("-W")[1] || 0);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const metaLine = m => [m.tid_min ? m.tid_min + " min" : null, m.vanskelighet].filter(Boolean).join(" · ");
+const metaDeler = m => [m.tid_min ? m.tid_min + " min" : null, m.vanskelighet, m.kilde].filter(Boolean);
 const FALLBACK = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'><rect width='4' height='3' fill='#E9DFD2'/></svg>");
 const getJson = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+// Siste ord i tittelen får gul utheving
+const tittelHtml = t => { const o = String(t).trim().split(/\s+/); const sist = o.pop(); return (o.length ? esc(o.join(" ")) + " " : "") + `<span class="hl">${esc(sist)}</span>`; };
 
-let vist = [];            // rettene som kan åpnes (index brukes av vis())
+let vist = [];
 let uker = [], standard = null;
 
 function vis(i) {
@@ -155,9 +193,7 @@ function vis(i) {
   dlgImg.src = m.bilde || FALLBACK; dlgImg.alt = m.tittel;
   dlgDay.textContent = label(m.dato);
   dlgTitle.textContent = m.tittel;
-  dlgChips.innerHTML = [
-    m.tid_min && `⏱ ${m.tid_min} min`, m.vanskelighet && `👩‍🍳 ${m.vanskelighet}`, m.kilde && `📖 ${m.kilde}`
-  ].filter(Boolean).map(c => `<span class="chip">${esc(c)}</span>`).join("");
+  dlgChips.innerHTML = metaDeler(m).map(c => `<span class="chip mono">${esc(c)}</span>`).join("");
   const ing = m.ingredienser || [];
   dlgIngWrap.hidden = !ing.length;
   dlgIng.innerHTML = ing.map(x => `<li>${esc(x)}</li>`).join("");
@@ -173,16 +209,17 @@ const ukeTittel = u =>
   u.fra > todayIso ? (u.fra <= plussDager(todayIso, 9) ? "Neste uke" : "Uke " + ukenr(u.uke)) :
   "Uke " + ukenr(u.uke);
 
-// data: menyen som vises. kveldsMeny: menyen som dekker i dag (kan være forrige uke når neste uke alt er publisert).
+const heroTekst = (pill, h1, sub, knapp) => `
+  <span class="pill mono"><i></i>${pill}</span>
+  <h1>${h1}</h1>
+  ${sub ? `<p class="sub">${sub}</p>` : ""}
+  ${knapp || ""}`;
+
 function render(data, kveldsMeny) {
   const meny = (data.middager || []).slice().sort((a, b) => (a.dato || "").localeCompare(b.dato || ""));
   const aktiv = (data.til || meny.at(-1)?.dato || "") >= todayIso;
   vist = meny.slice();
 
-  oldNote.innerHTML = aktiv ? "" :
-    `<div class="oldweek"><span>Du ser på en tidligere uke.</span><button onclick="velgUke(standard)">Til gjeldende uke</button></div>`;
-
-  // «I kveld» fra uken som dekker i dag, ellers neste rett i uken som vises.
   let heroIdx = -1, iKveld = false;
   if (aktiv) {
     const kilde = (kveldsMeny?.middager || meny);
@@ -193,43 +230,51 @@ function render(data, kveldsMeny) {
 
   if (heroIdx >= 0) {
     const m = vist[heroIdx];
+    const pill = iKveld ? "I kveld · " + esc(dayName(m.dato)) + " " + esc(kort(m.dato)) : "Neste middag · " + esc(label(m.dato));
     hero.innerHTML = `
-      <button class="hero" onclick="vis(${heroIdx})">
-        <img src="${esc(m.bilde || FALLBACK)}" alt="${esc(m.tittel)}" onerror="this.onerror=null;this.src=FALLBACK">
-        <div class="shade"></div>
-        <div class="txt">
-          <span class="badge">${iKveld ? "I kveld" : "Neste: " + esc(label(m.dato).toLowerCase())}</span>
-          <h2>${esc(m.tittel)}</h2>
-          <div class="meta">${esc(metaLine(m))}</div>
-          <div class="tap">Trykk for oppskrift</div>
-        </div>
-      </button>`;
+      <span class="pill mono"><i></i>${pill}</span>
+      <h1>${tittelHtml(m.tittel)}</h1>
+      <p class="meta mono">${metaDeler(m).map(x => `<b>${esc(x)}</b>`).join(" · ")}</p>
+      <button class="photo" onclick="vis(${heroIdx})" aria-label="Åpne ${esc(m.tittel)}">
+        <img src="${esc(m.bilde || FALLBACK)}" alt="" onerror="this.onerror=null;this.src=FALLBACK">
+      </button>
+      <button class="btn mono" onclick="vis(${heroIdx})">Se oppskriften ▸</button>`;
   } else if (aktiv && meny.length) {
-    hero.innerHTML = `<div class="empty"><b>Ingen middag planlagt i dag</b>Neste ukes meny kommer fredag ettermiddag.</div>`;
+    hero.innerHTML = heroTekst("Ingen middag i dag", `Fri <span class="hl">kveld</span>`,
+      "Kokkene tar seg en pause. Neste ukes meny kommer fredag ettermiddag.");
+  } else if (!aktiv) {
+    hero.innerHTML = heroTekst("Historikk · uke " + ukenr(data.uke), `Uke ${ukenr(data.uke)}, <span class="hl">${esc(periode(data.fra, data.til))}</span>`,
+      "Du ser på en tidligere uke.", `<button class="btn light mono" onclick="velgUke(standard)">Til gjeldende uke ▸</button>`);
   } else {
-    hero.innerHTML = "";
+    hero.innerHTML = heroTekst("Ingen meny", `Snart <span class="hl">middag</span>`, "Menyen kommer fredag ettermiddag.");
   }
 
   const u = uker.find(x => x.uke === data.uke);
-  listHead.textContent = u && ukeTittel(u) !== "Uke " + ukenr(u.uke) ? ukeTittel(u) + " (uke " + ukenr(u.uke) + ")" : "Middager i uke " + ukenr(data.uke);
-  listHead.hidden = !meny.length;
+  listLabelTxt.textContent = (u ? ukeTittel(u) : "Uke " + ukenr(data.uke)) + " · uke " + ukenr(data.uke);
+  listHead.textContent = aktiv ? "Ukens middager" : "Det spiste vi";
+  listLabel.hidden = listHead.hidden = !meny.length;
   list.innerHTML = meny.map((m, i) => {
     const cls = !aktiv ? "" : m.dato === todayIso ? "today" : (m.dato && m.dato < todayIso ? "past" : "");
     const dag = aktiv ? label(m.dato) : (m.dato ? dayName(m.dato) + " " + kort(m.dato) : "");
     return `
-      <button class="row ${cls}" onclick="vis(${i})">
+      <button class="card s${i % 4} ${cls}" onclick="vis(${i})">
         <img src="${esc(m.bilde || FALLBACK)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK">
-        <div>
-          <div class="day">${esc(dag)}</div>
-          <div class="title">${esc(m.tittel)}</div>
-          <div class="small">${esc(metaLine(m))}</div>
-        </div>
-        <span class="chev">›</span>
+        <span class="txt">
+          <span class="day mono">${String(i + 1).padStart(2, "0")} · ${esc(dag)}</span>
+          <span class="title">${esc(m.tittel)}</span>
+          <span class="small mono">${esc(metaDeler(m).slice(0, 2).join(" · "))}</span>
+        </span>
+        <span class="arrow">▸</span>
       </button>`;
   }).join("");
 
   foot.textContent = data.oppdatert ? "Oppdatert " + new Date(data.oppdatert).toLocaleString("nb-NO",
     { timeZone: TZ, weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+}
+
+function feil(tittel, tekst) {
+  hero.innerHTML = heroTekst("Oi", tittel, tekst);
+  list.innerHTML = ""; listHead.hidden = listLabel.hidden = true;
 }
 
 function velgUke(id) {
@@ -242,7 +287,7 @@ function velgUke(id) {
     dekker && dekker.uke !== id ? getJson("api/uke/" + encodeURIComponent(dekker.uke)).catch(() => null) : null,
   ])
     .then(([d, kveld]) => { render(d, kveld); scrollTo(0, 0); })
-    .catch(() => { hero.innerHTML = `<div class="empty"><b>Fant ikke menyen for uke ${ukenr(id)}</b>Prøv igjen litt senere.</div>`; list.innerHTML = ""; listHead.hidden = true; });
+    .catch(() => feil(`Fant ikke <span class="hl">uke ${ukenr(id)}</span>`, "Prøv igjen litt senere."));
 }
 
 function last() {
@@ -256,18 +301,18 @@ function last() {
       return `<option value="${esc(u.uke)}">${esc(tekst)}</option>`;
     }).join("");
     weekWrap.hidden = !uker.length;
-    if (!uker.length) { hero.innerHTML = `<div class="empty"><b>Ingen meny ennå</b>Menyen kommer fredag ettermiddag.</div>`; return; }
+    if (!uker.length) { hero.innerHTML = heroTekst("Ingen meny ennå", `Snart <span class="hl">middag</span>`, "Menyen kommer fredag ettermiddag."); return; }
     const ønsket = decodeURIComponent(location.hash.slice(1));
     velgUke(uker.some(u => u.uke === ønsket) ? ønsket : standard);
-  }).catch(() => { hero.innerHTML = `<div class="empty"><b>Fant ikke menyen</b>Prøv igjen litt senere.</div>`; });
+  }).catch(() => feil(`Fant ikke <span class="hl">menyen</span>`, "Prøv igjen litt senere."));
 }
 
 weekSel.addEventListener("change", e => velgUke(e.target.value));
-// Hent på nytt når siden åpnes igjen (f.eks. fra hjemskjermen), så den alltid viser gjeldende uke.
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") { history.replaceState(null, "", location.pathname); last(); }
 });
 last();
 </script>
+<script src="kjokken.js" defer></script>
 </body>
 </html>

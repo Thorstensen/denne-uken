@@ -19,6 +19,7 @@ Kostnad: gratisnivået til Workers og KV dekker dette godt (100 000 lesinger og 
 | Fil | Hva |
 | --- | --- |
 | `public/index.html` | Siden. Åpner på nyeste publiserte uke, viser «I kveld» fra uken som pågår, og henter på nytt når den åpnes igjen. |
+| `public/kjokken.js` | Pikselkjøkkenet: to animerte kokker tegnet på et canvas (står stille hvis «reduser bevegelse» er på) |
 | `src/worker.js` | API over KV og servering av siden |
 | `wrangler.jsonc` | Worker-oppsett: KV, statiske filer og cron fredag 14:00 UTC (15:00 vintertid, 16:00 sommertid) |
 | `eksempel/2026-W50.json` | Uke 50, til å fylle KV første gang |
